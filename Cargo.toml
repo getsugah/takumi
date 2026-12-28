@@ -1,0 +1,34 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/takumi-printer",
+    "crates/takumi-gcode",
+    "crates/takumi-slicer",
+    "crates/takumi-core",
+    "crates/takumi-cli",
+    "crates/takumi-simulateur",
+    "crates/takumi-ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["net", "time", "io-util", "sync", "rt", "macros"] }
+thiserror = "2"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart"] }
+base64 = "0.22"
+toml = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+takumi-printer = { path = "crates/takumi-printer" }
+takumi-gcode = { path = "crates/takumi-gcode" }
+takumi-slicer = { path = "crates/takumi-slicer" }
+takumi-core = { path = "crates/takumi-core" }
+takumi-simulateur = { path = "crates/takumi-simulateur" }

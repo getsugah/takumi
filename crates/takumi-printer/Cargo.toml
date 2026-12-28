@@ -1,0 +1,19 @@
+[package]
+name = "takumi-printer"
+description = "Communication avec les imprimantes 3D (Flashforge Adventurer 5M : découverte UDP, TCP 8899, HTTP 8898)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+base64.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }

@@ -1,0 +1,11 @@
+[package]
+name = "takumi-gcode"
+description = "Analyse du G-code (texte ou .gcode.3mf) : trajets d'extrusion par couche et maillage 3D"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+zip = { version = "2", default-features = false, features = ["deflate"] }

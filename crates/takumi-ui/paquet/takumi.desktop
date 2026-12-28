@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Takumi
+GenericName=Impression 3D
+Comment=Surveiller et piloter une imprimante 3D Flashforge Adventurer 5M
+Exec=takumi
+Icon=takumi
+Terminal=false
+Categories=Graphics;3DGraphics;Engineering;
+Keywords=imprimante;3D;Flashforge;Adventurer;G-code;
+StartupNotify=true

@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "langue": "fr",
+  "entrees": [
+    {
+      "cle": "temperature_buse",
+      "libelle": "Température de la buse",
+      "terme": "Nozzle temperature",
+      "explication": "La buse est la petite pièce métallique chauffée par laquelle sort le plastique fondu. Sa température doit être assez élevée pour faire fondre le filament, sans le brûler.",
+      "utilite": "Chaque matériau a sa plage de températures. Une buse trop froide extrude mal ; trop chaude, elle fait couler des fils (stringing) et peut abîmer le plastique.",
+      "quand_agir": "Au repos, la buse est à température ambiante : c'est normal. Pendant une impression, la température réelle doit rester proche de la consigne.",
+      "risques": "Ne touchez jamais la buse : elle dépasse 200 °C pendant l'impression et reste brûlante plusieurs minutes après.",
+      "valeur_reference": "Profil « Flashforge PLA Basic » : 220 °C."
+    },
+    {
+      "cle": "temperature_plateau",
+      "libelle": "Température du plateau",
+      "terme": "Bed temperature",
+      "explication": "Le plateau est la surface sur laquelle l'objet est imprimé. Il est chauffé pour que la première couche reste bien collée.",
+      "utilite": "Un plateau à la bonne température limite le décollement des coins (warping) et aide l'objet à tenir jusqu'à la fin.",
+      "quand_agir": "Si les objets se décollent, la température du plateau et sa propreté sont les premières choses à vérifier.",
+      "risques": "Le plateau chauffé peut brûler : attendez qu'il refroidisse avant de retirer l'objet à mains nues.",
+      "valeur_reference": "Profil « Flashforge PLA Basic » : 55 °C."
+    },
+    {
+      "cle": "consigne",
+      "libelle": "Consigne",
+      "terme": "Target temperature",
+      "explication": "La consigne est la température que l'imprimante cherche à atteindre. La valeur réelle monte progressivement jusqu'à elle.",
+      "utilite": "Comparer la valeur réelle à la consigne indique si l'imprimante est encore en train de chauffer.",
+      "quand_agir": "Une consigne à 0 signifie qu'aucune chauffe n'est demandée."
+    },
+    {
+      "cle": "couche",
+      "libelle": "Couche",
+      "terme": "Layer",
+      "explication": "Une imprimante 3D fabrique l'objet en empilant de fines tranches de plastique, appelées couches. L'épaisseur de chaque couche est la hauteur de couche (layer height).",
+      "utilite": "Le numéro de la couche en cours, rapporté au nombre total, montre où en est la fabrication de l'objet.",
+      "quand_agir": "Les premières couches sont les plus importantes : si la première couche est ratée, mieux vaut arrêter tôt que gaspiller du filament."
+    },
+    {
+      "cle": "progression",
+      "libelle": "Progression",
+      "terme": "Progress",
+      "explication": "Pourcentage de l'impression réalisé, tel que l'imprimante l'annonce.",
+      "utilite": "Donne une idée de l'avancement. Il ne progresse pas forcément au même rythme que le temps : les couches larges prennent plus de temps que les couches étroites."
+    },
+    {
+      "cle": "temps_restant",
+      "libelle": "Temps restant",
+      "terme": "Remaining time (ETA)",
+      "explication": "Estimation de la durée restante calculée par l'imprimante.",
+      "utilite": "Permet de prévoir la fin de l'impression. C'est une estimation : elle peut varier, notamment au début."
+    },
+    {
+      "cle": "duree_ecoulee",
+      "libelle": "Temps écoulé",
+      "terme": "Elapsed time",
+      "explication": "Durée depuis le début de l'impression, chauffe comprise selon l'imprimante."
+    },
+    {
+      "cle": "statut",
+      "libelle": "État de l'imprimante",
+      "terme": "Printer status",
+      "explication": "Ce que l'imprimante est en train de faire : prête, en chauffe, en impression, en pause, terminée ou en erreur.",
+      "utilite": "« Prête » signifie qu'elle attend un travail. « Chauffe » précède l'impression : la buse et le plateau montent en température. « Terminée » indique que l'objet peut être retiré une fois le plateau refroidi."
+    },
+    {
+      "cle": "code_erreur",
+      "libelle": "Code d'erreur",
+      "terme": "Error code",
+      "explication": "Code transmis par l'imprimante lorsqu'elle rencontre un problème.",
+      "utilite": "Takumi affiche le code tel que l'imprimante le donne. Sa signification n'est pas encore documentée pour tous les codes : consultez l'écran de l'imprimante, qui affiche généralement un message plus complet.",
+      "risques": "En cas d'erreur pendant une impression, vérifiez l'imprimante sur place avant toute nouvelle commande."
+    },
+    {
+      "cle": "eclairage",
+      "libelle": "Éclairage",
+      "terme": "LED light",
+      "explication": "Commande de la lumière de la zone d'impression. Takumi affiche l'état que le firmware mémorise (« allumé » ou « éteint ») : il ne peut pas savoir si une lampe est réellement branchée.",
+      "utilite": "Avec une lampe installée, elle permet de surveiller l'impression à l'œil ou par une caméra.",
+      "quand_agir": "Sur l'Adventurer 5M de base, aucune lampe n'est forcément montée : la commande est acceptée sans effet visible. C'est le cas constaté sur cette imprimante le 25/12/2026.",
+      "risques": "Ne modifiez pas le câblage interne de l'imprimante vous-même : imprimante débranchée et accessoire prévu par le fabricant uniquement."
+    },
+    {
+      "cle": "position",
+      "libelle": "Position des axes",
+      "terme": "Axis position (X, Y, Z)",
+      "explication": "Position de la tête d'impression : X et Y dans le plan horizontal, Z en hauteur. Les valeurs sont en millimètres.",
+      "utilite": "Utile surtout pour le diagnostic. Pendant une impression, Z augmente au fil des couches."
+    },
+    {
+      "cle": "anciennete",
+      "libelle": "Fraîcheur des informations",
+      "terme": "Last update",
+      "explication": "Moment de la dernière réponse reçue de l'imprimante.",
+      "utilite": "Si la connexion est perdue, Takumi garde les dernières valeurs mais indique leur âge : elles ne décrivent plus forcément l'état actuel."
+    },
+    {
+      "cle": "buse_diametre",
+      "libelle": "Diamètre de la buse",
+      "terme": "Nozzle diameter",
+      "explication": "Taille de l'ouverture de la buse. 0,4 mm est la valeur la plus courante.",
+      "utilite": "Une buse plus fine donne plus de détails mais imprime plus lentement ; une buse plus large imprime plus vite des pièces plus robustes mais moins détaillées. Les réglages d'impression doivent correspondre à la buse installée."
+    },
+    {
+      "cle": "espace_libre",
+      "libelle": "Espace libre",
+      "terme": "Free storage",
+      "explication": "Place disponible dans la mémoire interne de l'imprimante pour stocker les fichiers à imprimer. L'unité annoncée par l'imprimante n'est pas documentée ; il s'agit vraisemblablement de gigaoctets."
+    },
+    {
+      "cle": "code_acces",
+      "libelle": "Code d'accès",
+      "terme": "Printer ID / check code",
+      "explication": "Code de 8 caractères affiché sur l'écran de l'imprimante, dans les réglages réseau, sous le nom « Printer ID ». Il autorise Takumi à lire l'état de l'imprimante sur le réseau local.",
+      "utilite": "Sans ce code, l'imprimante refuse de donner son état détaillé.",
+      "quand_agir": "Si vous générez un nouveau code sur l'imprimante, l'ancien cesse de fonctionner : saisissez le nouveau dans Takumi.",
+      "risques": "Takumi conserve ce code sur cet ordinateur, dans un fichier lisible par vous seul. Ne le partagez pas."
+    },
+    {
+      "cle": "mode_lan",
+      "libelle": "Mode réseau local uniquement",
+      "terme": "LAN-only mode",
+      "explication": "Option de l'imprimante qui la fait fonctionner uniquement sur votre réseau local, sans passer par les services en ligne du fabricant.",
+      "utilite": "Selon la version du firmware, ce mode peut être nécessaire pour qu'une application comme Takumi se connecte directement. Il désactive les services cloud du fabricant."
+    },
+    {
+      "cle": "adresse_ip",
+      "libelle": "Adresse IP",
+      "terme": "IP address",
+      "explication": "Adresse de l'imprimante sur votre réseau local, par exemple 192.168.1.79. Elle est indiquée dans les réglages réseau de l'imprimante.",
+      "utilite": "Takumi retrouve l'imprimante par son numéro de série : si votre box lui attribue une nouvelle adresse, une nouvelle recherche suffit."
+    },
+    {
+      "cle": "preparation",
+      "libelle": "Préparation de l'impression",
+      "terme": "Preheating, auto bed leveling",
+      "explication": "Avant de déposer la première couche, l'imprimante chauffe le plateau puis la buse. Si le nivellement automatique est activé, elle nettoie la buse et palpe le plateau en plusieurs points pour mesurer ses irrégularités.",
+      "utilite": "Le nivellement compense les petits défauts de planéité du plateau : la première couche est écrasée régulièrement et colle mieux.",
+      "quand_agir": "Cette étape dure plusieurs minutes (environ 7 min observées sur l'Adventurer 5M avec nivellement). La progression reste à 0 % pendant ce temps : c'est normal.",
+      "risques": "La tête bouge et chauffe : n'approchez pas les mains du plateau ni de la buse."
+    },
+    {
+      "cle": "jumeau",
+      "libelle": "Vue 3D (jumeau de l'impression)",
+      "terme": "G-code preview",
+      "explication": "Takumi lit le fichier découpé (G-code) et dessine en 3D chaque trajet de plastique, couche par couche. Pendant l'impression, il colore ce qui est déjà imprimé, la couche en cours, et laisse le reste en transparence ; un cône indique la position de la buse relevée par l'imprimante.",
+      "utilite": "Voir où en est l'objet sans être devant l'imprimante, et comprendre comment il est construit : parois, remplissage, surfaces.",
+      "quand_agir": "La vue montre ce que le fichier prévoit, pas ce que l'imprimante réalise vraiment : un décollement ou un fil emmêlé ne s'y voit pas. Jetez un œil à l'imprimante, surtout pendant la première couche. L'Adventurer 5M ne permet pas de récupérer ses fichiers : la vue suit les impressions envoyées par Takumi (une copie est gardée sur l'ordinateur), ou le fichier que vous ouvrez vous-même."
+    },
+    {
+      "cle": "decoupage",
+      "libelle": "Préparer une impression (découpage)",
+      "terme": "Slicing",
+      "explication": "Takumi découpe le modèle 3D (STL, 3MF ou OBJ) en couches et calcule chaque trajet de la buse : c'est le fichier G-code que l'imprimante exécute. Le calcul est fait par le moteur d'OrcaSlicer, installé avec Takumi (paquet takumi-orca), sans ouvrir OrcaSlicer, avec les profils officiels Flashforge de l'Adventurer 5M.",
+      "utilite": "Passer d'un modèle téléchargé ou dessiné à une impression, sans autre logiciel : placer les objets, choisir la qualité et le filament, découper, vérifier l'aperçu des couches, puis envoyer.",
+      "quand_agir": "Vérifiez l'aperçu avant d'imprimer : un objet qui flotte, des surplombs sans supports ou une première couche minuscule annoncent un échec. Les objets doivent tenir sur le plateau (220 × 220 × 220 mm) sans se chevaucher."
+    },
+    {
+      "cle": "qualite",
+      "libelle": "Qualité (hauteur de couche)",
+      "terme": "Layer height",
+      "explication": "Épaisseur de chaque couche de plastique. Fine : 0,12 mm ; Standard : 0,20 mm ; Rapide : 0,24 mm.",
+      "utilite": "Des couches fines rendent les surfaces courbes plus lisses mais allongent nettement l'impression ; des couches épaisses vont plus vite et suffisent aux pièces techniques.",
+      "valeur_reference": "Standard (0,20 mm) convient à la plupart des objets."
+    },
+    {
+      "cle": "filament_profil",
+      "libelle": "Filament",
+      "terme": "Filament profile",
+      "explication": "Profil de la matière chargée : températures de la buse et du plateau, refroidissement, débit. Les profils Flashforge viennent du fabricant ; les génériques conviennent aux autres marques de la même matière.",
+      "utilite": "Une mauvaise matière (PETG imprimé avec un profil PLA, par exemple) donne une mauvaise adhérence, des fils ou un bouchage.",
+      "quand_agir": "Choisissez le profil qui correspond à la bobine réellement chargée dans l'imprimante."
+    },
+    {
+      "cle": "remplissage",
+      "libelle": "Remplissage",
+      "terme": "Infill density",
+      "explication": "Proportion de l'intérieur de l'objet remplie de plastique, en quadrillage. Les parois extérieures restent pleines.",
+      "utilite": "Plus de remplissage rend l'objet plus solide et plus lourd, mais consomme plus de filament et de temps.",
+      "valeur_reference": "15 % pour un objet décoratif, 25 à 40 % pour une pièce qui travaille."
+    },
+    {
+      "cle": "supports",
+      "libelle": "Supports",
+      "terme": "Supports",
+      "explication": "Structures provisoires imprimées sous les parties en surplomb (au-delà de 30° environ par rapport à la verticale), retirées après l'impression. « Arborescents » : branches fines, plus faciles à détacher et qui marquent moins l'objet.",
+      "utilite": "Sans supports, un surplomb s'imprime dans le vide et s'affaisse.",
+      "quand_agir": "Activez-les si l'aperçu montre des parties qui commencent en l'air. Tourner l'objet pour poser sa plus grande face à plat évite souvent d'en avoir besoin."
+    },
+    {
+      "cle": "bordure",
+      "libelle": "Bordure",
+      "terme": "Brim",
+      "explication": "Quelques tours de plastique (5 mm) autour de la première couche, collés à l'objet, qui augmentent sa surface d'adhérence. Elle se détache à la main après l'impression.",
+      "utilite": "Empêche les petites bases ou les objets hauts et fins de se décoller ou de se gondoler pendant l'impression."
+    },
+    {
+      "cle": "bobines",
+      "libelle": "Bobines de filament",
+      "terme": "Filament spools",
+      "explication": "Chaque bobine a une fiche : marque, matière, couleur, profil de découpage de base et, si vous les connaissez, les températures indiquées sur son étiquette. La bobine « en place » est celle chargée dans l'imprimante.",
+      "utilite": "Une bobine apparaît dans la liste des filaments de « Préparer » avec ses propres températures. À la fin de chaque impression lancée par Takumi, le filament consommé est déduit de la bobine choisie (ou de la bobine en place), et Takumi prévient si le reste ne suffit pas pour la prochaine impression.",
+      "quand_agir": "Pensez à changer la bobine en place quand vous changez de filament dans l'imprimante : Takumi ne peut pas le détecter."
+    },
+    {
+      "cle": "restant_estime",
+      "libelle": "Filament restant (estimé)",
+      "terme": "Remaining filament",
+      "explication": "Poids de filament neuf moins ce qu'ont consommé les impressions lancées par Takumi (d'après le découpage ; pour une impression annulée, seule la part imprimée). Les impressions lancées depuis un autre logiciel ne sont pas comptées.",
+      "utilite": "Savoir s'il en reste assez avant une longue impression.",
+      "quand_agir": "Corrigez la valeur de temps en temps en pesant la bobine : poids total moins le poids de la bobine vide (souvent 150 à 250 g, parfois indiqué sur l'étiquette)."
+    }
+  ]
+}

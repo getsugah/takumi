@@ -1,0 +1,18 @@
+[package]
+name = "takumi-slicer"
+description = "Préparation des impressions : import STL/3MF/OBJ, plateau, profils Adventurer 5M et découpage par le moteur OrcaSlicer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+zip = { version = "2", default-features = false, features = ["deflate"] }
+roxmltree = "0.21"
+
+[dev-dependencies]
+takumi-gcode.workspace = true

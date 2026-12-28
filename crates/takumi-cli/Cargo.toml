@@ -1,0 +1,16 @@
+[package]
+name = "takumi-cli"
+description = "Outil en ligne de commande de Takumi (prototype, lecture seule)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "takumi-cli"
+path = "src/main.rs"
+
+[dependencies]
+takumi-printer.workspace = true
+takumi-core.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "signal"] }

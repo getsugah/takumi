@@ -1,0 +1,19 @@
+[package]
+name = "takumi-simulateur"
+description = "Simulateur d'Adventurer 5M (TCP 8899 et HTTP 8898) pour les tests de Takumi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "takumi-simulateur"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "signal"] }
+serde_json.workspace = true
+base64.workspace = true
+
+[dev-dependencies]
+takumi-printer = { path = "../takumi-printer" }
