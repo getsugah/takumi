@@ -501,6 +501,15 @@ Item {
                             }
                             AideBouton { cle: "bordure" }
                         }
+                        RowLayout {
+                            spacing: 6
+                            CheckBox {
+                                text: "Première couche lente (meilleure adhérence)"
+                                checked: page.reglages.premiere_couche_lente !== false
+                                onToggled: page.envoyerReglages({ premiere_couche_lente: checked })
+                            }
+                            AideBouton { cle: "premiere_couche" }
+                        }
                         Text {
                             visible: !!page.prep.moteur && page.moteurDisponible
                             text: "Profils Flashforge Adventurer 5M, buse 0,4 mm · moteur OrcaSlicer " + (page.prep.moteur ? page.prep.moteur.orca : "")

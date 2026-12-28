@@ -46,6 +46,7 @@ fn decoupe_de_deux_objets_places() {
     assert!(g.contains("; nozzle_temperature = 212") && g.contains("; hot_plate_temp = 58"), "températures de la bobine absentes");
     // Plateau de l'AD5M (PEI texturé) et température de la bobine dès la première couche.
     assert!(g.contains("; curr_bed_type = Textured PEI Plate"), "type de plateau");
+    assert!(g.contains("; initial_layer_speed = 30") && g.contains("; slow_down_layers = 3"), "première couche lente");
     assert!(g.contains("M190 S58") && g.contains("M140 S58"), "consignes du plateau");
     assert!(!g.lines().any(|l| (l.starts_with("M140 S") || l.starts_with("M190 S")) && !l.starts_with("M140 S58") && !l.starts_with("M190 S58") && !l.starts_with("M140 S0")), "autre consigne de plateau");
     std::fs::remove_dir_all(&travail).ok();

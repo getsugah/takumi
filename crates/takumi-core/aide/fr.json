@@ -211,6 +211,14 @@
       "explication": "Poids de filament neuf moins ce qu'ont consommé les impressions lancées par Takumi (d'après le découpage ; pour une impression annulée, seule la part imprimée). Les impressions lancées depuis un autre logiciel ne sont pas comptées.",
       "utilite": "Savoir s'il en reste assez avant une longue impression.",
       "quand_agir": "Corrigez la valeur de temps en temps en pesant la bobine : poids total moins le poids de la bobine vide (souvent 150 à 250 g, parfois indiqué sur l'étiquette)."
+    },
+    {
+      "cle": "premiere_couche",
+      "libelle": "Première couche lente",
+      "terme": "Initial layer speed",
+      "explication": "La première couche est imprimée à 30 mm/s pour les contours et 40 mm/s pour le remplissage (au lieu de 50 et 80), puis la vitesse remonte progressivement sur les 3 couches suivantes au lieu de passer d'un coup à 200–300 mm/s.",
+      "utilite": "Le plastique a le temps de bien s'écraser et de coller au plateau ; les petites pièces (roues, pièces rondes, détails fins) ne se décollent pas quand la vitesse remonte. Coûte quelques minutes par impression.",
+      "quand_agir": "Laissez-la activée. Si une pièce se décolle quand même : nettoyez le plateau (eau chaude et liquide vaisselle, bien rincer et sécher, sans toucher la surface avec les doigts) et ajoutez une bordure."
     }
   ]
 }

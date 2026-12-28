@@ -1,5 +1,7 @@
 # Takumi (匠)
 
+*[English version](README.en.md)*
+
 Application native Linux de préparation, de découpage, de pilotage et de surveillance
 d'imprimantes 3D, pensée pour les débutants sans brider les utilisateurs expérimentés.
 Licence : AGPL-3.0-or-later.
@@ -8,6 +10,25 @@ Imprimante prise en charge : **Flashforge Adventurer 5M** (réseau local, sans c
 
 **État : version alpha.** Phases 0 et 1 terminées ; phase 2 (pilotage), phase 3 (préparation et
 découpage) et phase 4 (expérience avancée) en cours. Voir [ROADMAP.md](ROADMAP.md).
+
+![Préparer : aperçu des couches après découpage](docs/captures/preparer.jpg)
+
+## Installation
+
+Paquets de la dernière version dans les
+[Releases](https://github.com/getsugah/takumi/releases) : installer `takumi-orca` (moteur de
+découpage et profils) puis `takumi`.
+
+```sh
+# Debian 13 / Ubuntu récente
+sudo apt install ./takumi-orca_*_amd64.deb ./takumi_*_amd64.deb
+# Fedora
+sudo dnf install ./takumi-orca-*.x86_64.rpm ./takumi-*.x86_64.rpm
+```
+
+Au premier lancement, l'assistant trouve l'imprimante sur le réseau local et demande son code
+d'accès (« Printer ID », dans les réglages réseau de l'écran de l'imprimante ; selon le
+firmware, activer d'abord le mode « réseau local uniquement »).
 
 ## Fonctions
 
@@ -25,6 +46,12 @@ découpage) et phase 4 (expérience avancée) en cours. Voir [ROADMAP.md](ROADMA
 
 Sécurité : aucune impression, chauffe ou commande sans confirmation explicite ; vérification de
 l'état de l'imprimante avant chaque action. Voir [SECURITY.md](SECURITY.md).
+
+| Accueil | Vue 3D (jumeau de l'impression en cours) |
+|---|---|
+| ![Accueil](docs/captures/accueil.jpg) | ![Vue 3D (jumeau de l'impression en cours)](docs/captures/vue3d.jpg) |
+| **Imprimante** | **Filaments** |
+| ![Imprimante](docs/captures/imprimante.jpg) | ![Filaments](docs/captures/filaments.jpg) |
 
 ## Documentation
 

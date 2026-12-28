@@ -38,4 +38,7 @@ fn main() {
         .files(["src/pont.rs"])
         .cpp_files(["src/geometrie_trajets.h", "src/geometrie_trajets.cpp"])
         .build();
+    // Quick 3D est demandé avant la bibliothèque C++ générée qui l'utilise : avec
+    // `--as-needed` (Fedora), il serait écarté. Redemandé ici, après elle.
+    println!("cargo:rustc-link-lib=dylib=Qt6Quick3D");
 }

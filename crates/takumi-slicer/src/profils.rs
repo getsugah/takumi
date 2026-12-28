@@ -75,14 +75,27 @@ pub struct Reglages {
     pub supports: Supports,
     /// Bordure autour de la première couche (meilleure adhérence).
     pub bordure: bool,
+    /// Première couche plus lente et retour progressif à la vitesse normale (meilleure adhérence
+    /// des petites pièces). Activé par défaut, y compris pour les réglages enregistrés avant.
+    #[serde(default = "vrai")]
+    pub premiere_couche_lente: bool,
 }
+
+fn vrai() -> bool {
+    true
+}
+
+/// Première couche lente : vitesses (mm/s) et nombre de couches pour revenir à la normale.
+pub const PREMIERE_COUCHE_CONTOURS: u32 = 30;
+pub const PREMIERE_COUCHE_REMPLISSAGE: u32 = 40;
+pub const COUCHES_ACCELERATION: u32 = 3;
 
 pub const QUALITE_DEFAUT: &str = "0.20mm Standard @Flashforge AD5M 0.4 Nozzle";
 pub const FILAMENT_DEFAUT: &str = "Flashforge PLA Basic";
 
 impl Default for Reglages {
     fn default() -> Self {
-        Reglages { qualite: QUALITE_DEFAUT.into(), filament: FILAMENT_DEFAUT.into(), remplissage: 15, supports: Supports::Aucun, bordure: false }
+        Reglages { qualite: QUALITE_DEFAUT.into(), filament: FILAMENT_DEFAUT.into(), remplissage: 15, supports: Supports::Aucun, bordure: false, premiere_couche_lente: true }
     }
 }
 
@@ -246,6 +259,12 @@ pub fn appliquer_reglages(p: &mut Map<String, Value>, r: &Reglages) {
             fixer("support_type", "tree(auto)".into());
         }
     }
+    if r.premiere_couche_lente {
+        // Profil AD5M : 50 et 80 mm/s, puis 200 à 300 mm/s dès la deuxième couche.
+        fixer("initial_layer_speed", PREMIERE_COUCHE_CONTOURS.to_string());
+        fixer("initial_layer_infill_speed", PREMIERE_COUCHE_REMPLISSAGE.to_string());
+        fixer("slow_down_layers", COUCHES_ACCELERATION.to_string());
+    }
     if r.bordure {
         fixer("brim_type", "outer_only".into());
         fixer("brim_width", "5".into());
@@ -284,6 +303,10 @@ mod tests {
         assert_eq!(v["enable_support"], "1");
         assert_eq!(v["support_type"], "tree(auto)");
         assert_eq!(v["brim_type"], "outer_only");
+        assert_eq!((v["initial_layer_speed"].as_str(), v["slow_down_layers"].as_str()), (Some("30"), Some("3")));
+        // Réglages enregistrés avant ce réglage : première couche lente par défaut.
+        let ancien: Reglages = serde_json::from_str(r#"{"qualite":"q","filament":"f","remplissage":15,"supports":"aucun","bordure":false}"#).unwrap();
+        assert!(ancien.premiere_couche_lente);
         let m: Value = serde_json::from_slice(&std::fs::read(&jeu.machine).unwrap()).unwrap();
         assert_eq!(m["name"], "M");
         std::fs::remove_dir_all(&d).ok();

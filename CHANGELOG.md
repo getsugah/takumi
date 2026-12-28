@@ -4,6 +4,21 @@ Format inspiré de « Keep a Changelog ». Versions selon SemVer.
 
 ## [Non publié]
 
+### Ajouté — première couche lente (28/12/2026)
+
+- Réglage « Première couche lente », activé par défaut : première couche à 30 mm/s (contours)
+  et 40 mm/s (remplissage) au lieu de 50 et 80, puis retour progressif à la vitesse normale
+  sur 3 couches (`slow_down_layers`) au lieu d'un passage direct à 200–300 mm/s. Aide
+  « premiere_couche ».
+
+### Ajouté — publication sur GitHub (28/12/2026)
+
+- README anglais (`README.en.md`), captures d'écran (`docs/captures/`), installation depuis
+  les Releases.
+- `outils/paquet-rpm.sh` : paquets RPM de `takumi` et `takumi-orca` pour Fedora, construits
+  dans un conteneur podman et vérifiés dans un second conteneur vierge (installation par dnf,
+  bibliothèques, découpage réel, démarrage de l'interface sans écran).
+
 ### Ajouté — déplacement de la vue 3D (27/12/2026)
 
 - « Préparer » et « Vue 3D » : glisser avec le clic droit déplace la vue (le modèle suit le
